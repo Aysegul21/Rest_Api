@@ -149,23 +149,83 @@ Birlikte düşündüğümüzde:
 ---
 
 ## 11. RESTful ve REST Arasındaki Fark
+
 <img width="612" height="290" alt="image" src="https://github.com/user-attachments/assets/3971c872-ca97-47b9-a174-5675f9e6f317" />
 
-- **REST:** Genel mimari prensipler.
-- **RESTful:** Bu prensiplere uyan uygulama.
+### REST (Representational State Transfer)
+- **Bir mimari tarzdır:** REST, 2000 yılında Roy Fielding’in doktora tezinde tanımlanmış bir yazılım mimarisi stilidir. 
+- **Teorik prensipler bütünüdür:** REST; istemci-sunucu (client-server), durumsuzluk (stateless), önbellekleme (cacheable), katmanlı sistem (layered system), birleştirilebilirlik (code on demand) ve tekdüze arayüz (uniform interface) gibi prensipler içerir.
+- **Teknoloji bağımsızdır:** REST’in kendine özgü bir standart protokolü ya da formatı yoktur; HTTP, HTTPS, URI, JSON, XML gibi farklı teknolojilerle uygulanabilir.
+- **Bir API veya uygulama değildir:** REST ile oluşturulan sistemler, bu prensiplere ne kadar uyarsa o kadar “RESTful” olur.
 
+### RESTful
+- **REST prensiplerine uygunluk:** RESTful, REST’in mimari prensiplerine uygun olarak geliştirilmiş servis veya API’leri tanımlar.
+- **Uygulama odaklıdır:** Yani bir servisin, API’nin ya da web uygulamasının, REST kurallarına ve kısıtlamalarına uygun şekilde tasarlanıp uygulanmasına “RESTful” denir.
+- **Prensiplere ne kadar uyarsa o kadar RESTful’dur:** Her RESTful API, REST’in tüm kurallarını eksiksiz yerine getirmek zorunda değildir; ancak uyum arttıkça sistem daha “RESTful” olur.
+- **Pratik örnek:** HTTP metodlarını (GET, POST, PUT, DELETE) doğru şekilde kullanmak, kaynakları URI’lar üzerinden erişilebilir yapmak, istemci-sunucu ayrımı gibi özelliklere sahip olması beklenir.
+
+---
+
+### Gerçek Hayattan Örnek
+
+#### REST (Prensipler)
+- Bir kitap kütüphanesi API’sı tasarlamak istiyorsun. REST’in temel prensipleri sana şunu söyler:
+  - Her kaynak (ör. kitaplar) benzersiz bir URI’ya sahip olmalı.
+  - Veri üzerinde işlem yapmak için HTTP metodlarını kullanmalısın (GET, POST, PUT, DELETE).
+  - Sunucu ile istemci birbirinden bağımsız çalışmalı.
+
+#### RESTful (Uygulama)
+
+Bir RESTful API örneği:  
+**GET /api/books** → Tüm kitapları listeler  
+**GET /api/books/123** → 123 numaralı kitabın detayını getirir  
+**POST /api/books** → Yeni bir kitap ekler  
+**PUT /api/books/123** → 123 numaralı kitabı günceller  
+**DELETE /api/books/123** → 123 numaralı kitabı siler
+
+Burada;
+- Kaynaklar (books) URI ile temsil ediliyor.
+- Her işlem için doğru HTTP metodları kullanılıyor.
+- Yanıtlarda genellikle JSON formatı tercih ediliyor.
+- İstemci ile sunucu arasında durum tutulmuyor (stateless).
+
+---
+
+### Özetle
+- **REST:** Bir mimari yaklaşım, kurallar dizisi, genel çerçeve
+- **RESTful:** Bu yaklaşımı ve kuralları uygulayan API veya servisler 
 ---
 
 ## 12. REST ve SOAP Karşılaştırması
 
-| Özellik     | REST                  | SOAP                    |
-|-------------|-----------------------|-------------------------|
-| Protokol    | HTTP (çoğunlukla)     | HTTP, SMTP, TCP, vb.    |
-| Veri formatı| JSON, XML, vb.        | Sadece XML              |
-| Basitlik    | Basit, hafif          | Karmaşık, ağır          |
-| Performans  | Hızlı, az veri        | Yavaş, çok veri         |
-| Standart    | Az standart           | Çok standart            |
-| Önbellek    | Var                   | Yok                     |
+### SOAP Nedir?
+
+SOAP (Simple Object Access Protocol), web servisleri arasında veri alışverişini sağlamak amacıyla geliştirilmiş, XML tabanlı bir protokoldür. 1998 yılında Microsoft tarafından geliştirilmiş ve daha sonra W3C standardı olmuştur. SOAP, özellikle kurumsal uygulamalarda, güvenlik, standartlaşma ve platformlar arası iletişim gibi güçlü ihtiyaçların olduğu senaryolarda tercih edilir. Temel özellikleri şunlardır:
+
+- **XML Tabanlıdır:** Tüm mesajlar XML formatında iletilir.
+- **Protokol Bağımsızdır:** HTTP, SMTP, TCP gibi farklı protokollerde çalışabilir.
+- **Katı Standartlara Sahiptir:** WS-Security, WS-ReliableMessaging gibi ek standartlarla güvenli ve güvenilir iletişim sağlar.
+- **Ağır ve Karmaşıktır:** Mesaj yapısı ve işleyişi REST’e göre daha karmaşıktır.
+- **Platform ve Dil Bağımsızdır:** Farklı platformlar ve programlama dilleri arasında iletişimi kolaylaştırır.
+
+---
+
+### REST ve SOAP Karşılaştırma Tablosu
+
+| Özellik      | REST                        | SOAP                         |
+|--------------|-----------------------------|------------------------------|
+| Protokol     | HTTP (çoğunlukla)           | HTTP, SMTP, TCP, vb.         |
+| Veri formatı | JSON, XML, vb.              | Sadece XML                   |
+| Basitlik     | Basit, hafif                | Karmaşık, ağır               |
+| Performans   | Hızlı, az veri              | Yavaş, çok veri              |
+| Standart     | Az standart                 | Çok standart                 |
+| Önbellek     | Var                         | Yok                          |
+
+
+### Sonuç olarak,
+
+- **REST**: Hız, basitlik ve hafiflik gerektiren, modern web ve mobil uygulamalar için uygundur.
+- **SOAP**: Güvenlik, standart ve protokol desteği gerektiren kurumsal uygulamalarda tercih edilir.
 
 ---
 
@@ -279,31 +339,15 @@ Kullanıcı Servisi  <--HTTP-->  Sipariş Servisi  <--HTTP-->  Ürün Servisi
 
 - [MDN Web Docs - REST](https://developer.mozilla.org/en-US/docs/Glossary/REST)
 - [REST API Tutorial](https://restapitutorial.com/)
-- [IBM REST API Introduction](https://developer.ibm.com/articles/rest-intro/)
+- [Amazon RESTful API Nedir](https://aws.amazon.com/tr/what-is/restful-api/)
 - [Microsoft REST API Guidelines](https://github.com/microsoft/api-guidelines)
 - [Postman - What is a REST API?](https://www.postman.com/learn/api/rest/)
 - [Wikipedia - Representational State Transfer](https://en.wikipedia.org/wiki/Representational_state_transfer)
 
 ---
 
-## 18. Sıkça Sorulan Sorular
-
-**REST API nerelerde kullanılır?**  
-Her türlü web, mobil uygulama, IoT, mikroservis ve bulut tabanlı sistemlerde.
-
-**REST API ve GraphQL farkı nedir?**  
-REST’te her kaynak için ayrı endpoint gerekir. GraphQL’de ise, tek endpoint ve sadece ihtiyaç kadar veri.
-
-**REST API’de sayfalama (pagination) nasıl yapılır?**  
-Örnekler:  
-- `GET /users?page=2&limit=20`
-- `GET /users?offset=40&limit=20`
-
----
-
 ## Sonuç
 
 REST API, günümüz yazılımında açık, anlaşılır ve esnek servisler geliştirmek için vazgeçilmezdir. Temel mantığı anlamak, hem yeni başlayan hem de deneyimli geliştiriciler için büyük fark yaratır.  
-Kodunda bol bol REST’li günler!
 
 ---
